@@ -1,0 +1,2 @@
+6ce452992e371b600aadb57a3e8f0250ed82c070d6bd770326cb594d3bc6e77b  luci-app-maofan-appfilter_1.0_all.ipk
+bd50640b6ee5b860422d122fc2dc366436dcfd764e478e24579bc34e8dafc0f8  luci-theme-fanchm-maofan_1.0_all.ipk

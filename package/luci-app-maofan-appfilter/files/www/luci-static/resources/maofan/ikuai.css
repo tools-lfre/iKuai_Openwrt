@@ -1,0 +1,686 @@
+/* iKuai 4.0 style homepage — real router telemetry, no fabricated metrics */
+.ikuai-home {
+	--ik-bg: #f3f5f9;
+	--ik-panel: #ffffff;
+	--ik-panel-2: #f7f9fc;
+	--ik-border: #e5eaf2;
+	--ik-text: #1f2937;
+	--ik-muted: #8a94a6;
+	--ik-blue: #2b7de9;
+	--ik-green: #19b36b;
+	--ik-orange: #f59e0b;
+	--ik-red: #e5484d;
+	--ik-gray: #c3cbd8;
+	color: var(--ik-text);
+	font-size: 12px;
+	padding: 0 16px 24px;
+	margin: -20px -24px 0;
+	background: var(--ik-bg);
+	min-height: calc(100vh - 60px);
+	overflow-x: clip;
+}
+
+html[data-darkmode="true"] .ikuai-home {
+	--ik-bg: #12141a;
+	--ik-panel: #1c1f27;
+	--ik-panel-2: #232730;
+	--ik-border: #2e3340;
+	--ik-text: #e6eaf2;
+	--ik-muted: #9099ab;
+	--ik-blue: #3b8bf0;
+	--ik-green: #26c281;
+	--ik-gray: #4a5262;
+}
+
+.ikuai-home *, .ikuai-home *::before, .ikuai-home *::after { box-sizing: border-box; }
+.ikuai-home a { text-decoration: none; color: var(--ik-blue); }
+.ikuai-home svg { display: block; }
+
+.ikuai-topbar {
+	display: flex; align-items: center; justify-content: space-between; gap: 14px;
+	background: var(--ik-panel); border: 1px solid var(--ik-border); border-radius: 8px;
+	width: 100%; margin: 0 auto 14px; padding: 12px 20px; min-height: 52px;
+}
+.ikuai-top-title { display: flex; align-items: baseline; gap: 8px; white-space: nowrap; }
+.ikuai-top-title b { font-size: 16px; font-weight: 650; }
+.ikuai-top-title small { color: var(--ik-muted); font-size: 11px; }
+.ikuai-top-stats { display: flex; flex-wrap: wrap; justify-content: flex-end; margin-left: auto; gap: 16px; color: var(--ik-muted); font-size: 11px; }
+.ikuai-top-stats > span { min-width: 0; overflow-wrap: anywhere; }
+.ikuai-top-stats b { color: var(--ik-text); font-weight: 600; margin-left: 3px; }
+.ikuai-top-actions { display: inline-flex; gap: 8px; flex: none; }
+
+.ikuai-btn {
+	display: inline-flex; align-items: center; justify-content: center;
+	padding: 5px 11px; border-radius: 5px; font-size: 11px; line-height: 1.4;
+	border: 1px solid var(--ik-border); background: var(--ik-panel-2);
+	color: var(--ik-text); cursor: pointer; white-space: nowrap;
+}
+.ikuai-btn:hover { border-color: var(--ik-blue); color: var(--ik-blue); }
+.ikuai-btn.primary { background: var(--ik-blue); border-color: var(--ik-blue); color: #fff; }
+.ikuai-btn.primary:hover { opacity: .9; color: #fff; }
+.ikuai-btn.ghost { background: transparent; border-color: var(--ik-blue); color: var(--ik-blue); }
+
+.ikuai-grid { display: grid; gap: 12px; width: 100%; margin: 0 auto 12px; }
+.ikuai-grid.ik-3 { grid-template-columns: repeat(3, minmax(0, 1fr)); }
+.ikuai-grid.ik-2 { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+.ikuai-grid.ik-top {
+	grid-template-columns: repeat(4, minmax(0, 1fr));
+	grid-template-areas: "ov if pr wan";
+}
+.ikuai-grid.ik-top > .ik-ov-card { grid-area: ov; }
+.ikuai-grid.ik-top > .ikuai-port-card { grid-area: if; }
+.ikuai-grid.ik-top > .ik-probe-card { grid-area: pr; }
+.ikuai-grid.ik-top > .ik-wan-card { grid-area: wan; }
+
+.ikuai-card {
+	background: var(--ik-panel); border: 1px solid var(--ik-border);
+	border-radius: 8px; padding: 12px 16px 14px; min-width: 0;
+}
+.ikuai-card-head {
+	display: flex; align-items: center; justify-content: space-between; gap: 10px;
+	margin-bottom: 10px; min-height: 20px;
+}
+.ikuai-card-title { font-size: 13px; font-weight: 600; color: var(--ik-text); }
+.ikuai-card-head small { color: var(--ik-muted); font-size: 10px; font-weight: 400; }
+.ikuai-more { display: inline-flex; align-items: center; gap: 3px; color: var(--ik-muted); font-size: 11px; }
+.ikuai-more:hover { color: var(--ik-blue); }
+.ikuai-more i { font-style: normal; }
+
+.ikuai-badge {
+	display: inline-flex; align-items: center; padding: 2px 7px; border-radius: 4px;
+	font-size: 10px; font-weight: 500; white-space: nowrap;
+	background: var(--ik-panel-2); color: var(--ik-muted);
+}
+.ikuai-badge.ok { background: rgba(25, 179, 107, .12); color: var(--ik-green); }
+.ikuai-badge.info { background: rgba(43, 125, 233, .12); color: var(--ik-blue); }
+.ikuai-badge.warn { background: rgba(245, 158, 11, .14); color: var(--ik-orange); }
+.ikuai-badge.muted { background: var(--ik-panel-2); color: var(--ik-muted); }
+
+.ikuai-kv {
+	display: flex; align-items: flex-start; justify-content: space-between; gap: 10px;
+	padding: 4px 0; color: var(--ik-muted); font-size: 11px;
+}
+.ikuai-kv > span { flex: 0 0 auto; padding-top: 1px; }
+.ikuai-kv b {
+	color: var(--ik-text); font-weight: 500; text-align: right;
+	white-space: normal; overflow-wrap: anywhere; word-break: break-word; min-width: 0;
+}
+.ikuai-kv b.ok { color: var(--ik-green); }
+.ikuai-kv b.warn { color: var(--ik-orange); }
+.ikuai-kv b.bad { color: var(--ik-red); }
+.ikuai-kv b.muted { color: var(--ik-muted); }
+.ikuai-kv .ikuai-kv-sub {
+	color: var(--ik-muted); font-size: 10px; font-weight: 400;
+	margin-left: 6px; white-space: normal;
+}
+.ikuai-kv.ikuai-uptime b { font-size: 14px; font-weight: 600; font-variant-numeric: tabular-nums; }
+.ikuai-kv.ikuai-emmc-kv { align-items: baseline; }
+.ikuai-kv.ikuai-emmc-kv b.ok { font-weight: 600; }
+
+/* 云管状态：文字与圆点同色呼吸晕染 */
+.ikuai-kv b.ikuai-cloud-status {
+	--cloud-rgb: 229, 72, 77;
+	display: inline-flex; align-items: center; gap: 6px;
+	color: rgb(var(--cloud-rgb)); font-weight: 600;
+	animation: ik-cloud-breath 2.4s ease-in-out infinite;
+}
+.ikuai-kv b.ikuai-cloud-status.is-on { --cloud-rgb: 38, 194, 129; }
+.ikuai-kv b.ikuai-cloud-status.is-off { --cloud-rgb: 245, 158, 11; }
+.ikuai-kv b.ikuai-cloud-status.is-missing { --cloud-rgb: 229, 72, 77; }
+.ikuai-cloud-dot {
+	display: inline-block; width: 7px; height: 7px; border-radius: 50%; flex: 0 0 7px;
+	background: rgb(var(--cloud-rgb));
+	animation: ik-cloud-dot 2.4s ease-in-out infinite;
+}
+@keyframes ik-cloud-breath {
+	0%, 100% { text-shadow: 0 0 0 rgba(var(--cloud-rgb), 0); opacity: .78; }
+	50% { text-shadow: 0 0 10px rgba(var(--cloud-rgb), .85), 0 0 22px rgba(var(--cloud-rgb), .42); opacity: 1; }
+}
+@keyframes ik-cloud-dot {
+	0%, 100% { box-shadow: 0 0 0 0 rgba(var(--cloud-rgb), .55), 0 0 5px rgba(var(--cloud-rgb), .3); transform: scale(.92); }
+	50% { box-shadow: 0 0 0 5px rgba(var(--cloud-rgb), 0), 0 0 12px rgba(var(--cloud-rgb), .9); transform: scale(1.15); }
+}
+@media (prefers-reduced-motion: reduce) {
+	.ikuai-cloud-status, .ikuai-cloud-dot { animation: none; }
+}
+
+/* 设备SSH状态：开启=红色闪烁提醒，关闭=绿色；悬停/键盘聚焦变为「去更改设置」入口 */
+a.ikuai-kv.ikuai-ssh-row { align-items: center; text-decoration: none; color: var(--ik-muted); cursor: pointer; }
+a.ikuai-kv.ikuai-ssh-row > span { color: var(--ik-muted); }
+a.ikuai-kv.ikuai-ssh-row:hover > span,
+a.ikuai-kv.ikuai-ssh-row:focus-visible > span { color: var(--ik-blue); }
+a.ikuai-kv.ikuai-ssh-row .ikuai-ssh-status {
+	display: inline-flex; align-items: center; justify-content: flex-end; gap: 6px;
+	font-size: 14px; font-weight: 700; line-height: 20px; white-space: nowrap;
+	color: var(--ik-muted);
+}
+a.ikuai-kv.ikuai-ssh-row.is-on .ikuai-ssh-status {
+	color: var(--ik-red);
+	animation: ik-ssh-blink 1.05s steps(1, end) infinite;
+}
+a.ikuai-kv.ikuai-ssh-row.is-off .ikuai-ssh-status { color: var(--ik-green); }
+.ikuai-ssh-dot {
+	display: inline-block; width: 9px; height: 9px; border-radius: 50%; flex: 0 0 9px;
+	background: currentColor;
+}
+a.ikuai-kv.ikuai-ssh-row.is-on .ikuai-ssh-dot { box-shadow: 0 0 0 3px rgba(229, 72, 77, .22); }
+a.ikuai-kv.ikuai-ssh-row.is-off .ikuai-ssh-dot { box-shadow: 0 0 0 3px rgba(25, 179, 107, .18); }
+.ikuai-ssh-action { display: none; align-items: center; gap: 2px; font-weight: 600; }
+.ikuai-ssh-action i { font-style: normal; font-size: 14px; line-height: 1; }
+a.ikuai-kv.ikuai-ssh-row:hover .ikuai-ssh-status,
+a.ikuai-kv.ikuai-ssh-row:focus-visible .ikuai-ssh-status {
+	animation: none; opacity: 1; color: var(--ik-blue);
+}
+a.ikuai-kv.ikuai-ssh-row:hover .ikuai-ssh-text,
+a.ikuai-kv.ikuai-ssh-row:focus-visible .ikuai-ssh-text { display: none; }
+a.ikuai-kv.ikuai-ssh-row:hover .ikuai-ssh-action,
+a.ikuai-kv.ikuai-ssh-row:focus-visible .ikuai-ssh-action { display: inline-flex; }
+a.ikuai-kv.ikuai-ssh-row:hover .ikuai-ssh-dot,
+a.ikuai-kv.ikuai-ssh-row:focus-visible .ikuai-ssh-dot { display: none; }
+a.ikuai-kv.ikuai-ssh-row:focus-visible { outline: 2px solid var(--ik-blue); outline-offset: 2px; border-radius: 4px; }
+@keyframes ik-ssh-blink {
+	0%, 49% { opacity: 1; }
+	50%, 100% { opacity: .25; }
+}
+@media (prefers-reduced-motion: reduce) {
+	a.ikuai-kv.ikuai-ssh-row.is-on .ikuai-ssh-status { animation: none; opacity: 1; }
+}
+
+.ikuai-legend, .ikuai-tabs { display: inline-flex; align-items: center; gap: 12px; font-size: 10px; color: var(--ik-muted); }
+.ikuai-legend i { display: inline-block; width: 7px; height: 7px; border-radius: 50%; margin-right: 4px; }
+.ikuai-tabs { gap: 4px; }
+.ikuai-tab {
+	border: 1px solid transparent; background: transparent; color: var(--ik-muted);
+	border-radius: 4px; padding: 3px 8px; font-size: 10px; cursor: pointer;
+}
+.ikuai-tab.active { background: var(--ik-blue); color: #fff; }
+.ikuai-tab:hover:not(.active) { color: var(--ik-blue); }
+
+.ikuai-chart { width: 100%; height: 160px; }
+.ikuai-chart-wrap { position: relative; width: 100%; min-width: 0; }
+.ikuai-scale-row {
+	position: absolute; left: 0; width: 34px; z-index: 2; pointer-events: none;
+	display: flex; flex-direction: column; justify-content: space-between; align-items: flex-end;
+	color: var(--ik-muted); font-size: 9px; line-height: 1; font-variant-numeric: tabular-nums;
+}
+.ikuai-chart-tip {
+	position: absolute; top: 4px; left: 0; z-index: 4;
+	padding: 4px 7px; border-radius: 5px; background: var(--ik-panel);
+	border: 1px solid var(--ik-border); box-shadow: 0 2px 8px rgba(0, 0, 0, .12);
+	color: var(--ik-text); font-size: 10px; line-height: 1.45;
+	white-space: pre; pointer-events: none; opacity: 0; transition: opacity .12s ease;
+}
+.ikuai-axis-row { position: absolute; left: 0; right: 0; bottom: 0; height: 20px; pointer-events: none; }
+.ikuai-axis-row .ikuai-axis {
+	position: absolute; bottom: 0; white-space: nowrap;
+	color: var(--ik-muted); font-size: 10px; line-height: 18px;
+	font-variant-numeric: tabular-nums; transform: translateX(-50%);
+}
+.ikuai-axis-row .ikuai-axis.first { transform: none; }
+.ikuai-axis-row .ikuai-axis.last { transform: translateX(-100%); }
+.ikuai-axis { fill: var(--ik-muted); font-size: 11px; font-variant-numeric: tabular-nums; }
+.ikuai-chart-foot {
+	display: flex; gap: 14px; justify-content: flex-end; align-items: baseline; flex-wrap: wrap;
+	color: var(--ik-muted); font-size: 12px; padding-top: 8px;
+}
+.ikuai-chart-foot b { color: var(--ik-text); font-weight: 700; font-variant-numeric: tabular-nums; }
+
+/* 系统概况 */
+.ikuai-overview { display: flex; flex-direction: column; gap: 10px; }
+.ikuai-overview-info { width: 100%; }
+.ikuai-device { display: flex; align-items: center; gap: 10px; margin-bottom: 8px; min-width: 0; }
+.ikuai-device > div { min-width: 0; flex: 1 1 auto; }
+.ikuai-device-svg { width: 54px; height: 38px; flex: 0 0 54px; }
+.ikuai-device-name { font-size: 12px; font-weight: 600; line-height: 1.3; overflow-wrap: anywhere; word-break: break-word; }
+.ikuai-device-sub { font-size: 10px; color: var(--ik-muted); line-height: 1.35; overflow-wrap: anywhere; word-break: break-word; }
+.ikuai-home > .ikuai-card { margin-bottom: 12px; }
+.ikuai-overview-events {
+	display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 4px 16px;
+	padding-top: 10px; border-top: 1px solid var(--ik-border); min-width: 0;
+}
+.ikuai-event-row { display: flex; flex-direction: column; gap: 2px; font-size: 11px; min-width: 0; }
+.ikuai-event-row span { color: var(--ik-muted); font-size: 11px; }
+.ikuai-event-row b { font-weight: 600; font-size: 12px; font-variant-numeric: tabular-nums; overflow-wrap: anywhere; word-break: break-word; }
+.ikuai-event-sub { color: var(--ik-muted); font-size: 11px; text-align: left; }
+.ikuai-event-item { display: flex; flex-direction: column; gap: 2px; min-width: 0; }
+
+.ikuai-score { display: flex; flex-direction: column; align-items: center; gap: 6px; text-align: center; }
+.ikuai-score-wrap { position: relative; width: 112px; height: 112px; }
+.ikuai-score-svg { width: 112px; height: 112px; transform: rotate(-90deg); }
+.ikuai-score-svg circle { fill: none; stroke-width: 8; }
+.ikuai-score-svg .bg { stroke: var(--ik-border); }
+.ikuai-score-svg .fg { stroke: var(--ik-green); stroke-linecap: round; }
+.ikuai-score-text {
+	position: absolute; inset: 0; display: flex; flex-direction: column;
+	align-items: center; justify-content: center; font-size: 24px; font-weight: 650; color: var(--ik-green);
+}
+.ikuai-score-text small { font-size: 10px; font-weight: 400; color: var(--ik-muted); }
+.ikuai-score-sub { font-size: 10px; color: var(--ik-muted); max-width: 190px; line-height: 1.4; }
+
+/* 物理接口（iKuai 4.0 图标条风格） */
+.ikuai-port-title { display: inline-flex; align-items: center; gap: 6px; }
+.ikuai-port-title b { font-size: 13px; font-weight: 650; }
+.ikuai-port-head-svg { width: 15px; height: 15px; color: var(--ik-text); flex: none; }
+.ikuai-port-pill {
+	display: inline-flex; align-items: center; padding: 1px 7px; border-radius: 10px;
+	background: var(--ik-panel-2); color: var(--ik-muted); font-size: 10px; font-weight: 400; white-space: nowrap;
+}
+.ikuai-port-extra { display: inline-flex; align-items: center; gap: 10px; }
+.ikuai-port-legend { display: inline-flex; align-items: center; gap: 4px; color: var(--ik-muted); font-size: 10px; white-space: nowrap; }
+.ikuai-port-legend i { display: inline-block; width: 6px; height: 6px; border-radius: 2px; margin-left: 4px; }
+.ikuai-port-legend i:first-child { margin-left: 0; }
+.ikuai-port-legend i.ok { background: var(--ik-green); }
+.ikuai-port-legend i.off { background: #d3d8e0; }
+.ikuai-port-strip {
+	display: flex; flex-wrap: wrap; justify-content: space-evenly;
+	align-items: flex-start; gap: 10px 6px; padding: 4px 0 2px; margin-bottom: 10px;
+}
+.ikuai-port-emmc {
+	flex: none; margin-top: auto; padding-top: 8px;
+	border-top: 1px solid var(--ik-border);
+}
+.ikuai-port-emmc .ikuai-kv { padding: 3px 0; }
+.ikuai-emmc-pill {
+	display: inline-flex; align-items: center; justify-content: center;
+	padding: 1px 8px; border-radius: 6px; border: 1px solid var(--ik-border);
+	font-size: 13px; font-weight: 700; line-height: 1.45; white-space: nowrap;
+	font-variant-numeric: tabular-nums;
+	--pill-fg: var(--ik-text); --pill-bd: var(--ik-border); --pill-bg: transparent;
+	color: var(--pill-fg); border-color: var(--pill-bd); background: var(--pill-bg);
+}
+.ikuai-emmc-pill.is-green { --pill-fg: #047857; --pill-bd: rgba(25, 179, 107, .55); --pill-bg: rgba(25, 179, 107, .12); }
+.ikuai-emmc-pill.is-blue { --pill-fg: #1d64d8; --pill-bd: rgba(43, 125, 233, .55); --pill-bg: rgba(43, 125, 233, .12); }
+.ikuai-emmc-pill.is-yellow { --pill-fg: #a16207; --pill-bd: rgba(234, 179, 8, .6); --pill-bg: rgba(234, 179, 8, .14); }
+.ikuai-emmc-pill.is-orange { --pill-fg: #c2410c; --pill-bd: rgba(249, 115, 22, .55); --pill-bg: rgba(249, 115, 22, .14); }
+.ikuai-emmc-pill.is-red { --pill-fg: #cf222e; --pill-bd: rgba(229, 72, 77, .55); --pill-bg: rgba(229, 72, 77, .13); }
+html[data-darkmode="true"] .ikuai-emmc-pill.is-green { --pill-fg: #34d399; }
+html[data-darkmode="true"] .ikuai-emmc-pill.is-blue { --pill-fg: #60a5fa; }
+html[data-darkmode="true"] .ikuai-emmc-pill.is-yellow { --pill-fg: #facc15; }
+html[data-darkmode="true"] .ikuai-emmc-pill.is-orange { --pill-fg: #fb923c; }
+html[data-darkmode="true"] .ikuai-emmc-pill.is-red { --pill-fg: #ff7b80; }
+.ikuai-port-item {
+	position: relative; flex: 0 0 76px; max-width: 100px; min-width: 68px;
+	display: flex; flex-direction: column; align-items: center; gap: 4px; text-align: center;
+}
+.ikuai-port-item.group-start::before {
+	content: ''; position: absolute; left: -12px; top: 4px; bottom: 4px;
+	width: 1px; background: var(--ik-border);
+}
+.ikuai-port-icon {
+	width: 40px; height: 40px; border-radius: 10px;
+	display: flex; align-items: center; justify-content: center;
+}
+.ikuai-port-icon.up { background: var(--ik-panel); border: 1.5px solid var(--ik-green); }
+.ikuai-port-icon.off { background: var(--ik-panel-2); border: 1px solid var(--ik-border); }
+.ikuai-port-svg { width: 28px; height: 28px; }
+.ikuai-port-name { font-size: 11px; font-weight: 650; color: var(--ik-text); white-space: nowrap; }
+.ikuai-port-sub { font-size: 10px; white-space: nowrap; }
+.ikuai-port-sub.ok { color: var(--ik-green); }
+.ikuai-port-sub.off { color: var(--ik-muted); }
+
+/* 网络检测独立板块（顶部四板块等宽，延迟柱状图） */
+.ikuai-port-card { display: flex; flex-direction: column; }
+.ikuai-port-body { flex: 1 1 auto; display: flex; flex-direction: column; min-height: 0; }
+.ik-probe-card { display: flex; flex-direction: column; }
+.ikuai-probe-grid { flex: 1 1 auto; display: grid; grid-template-columns: minmax(0, 1fr); gap: 5px; align-content: center; }
+.ikuai-probe-item { min-width: 0; display: flex; flex-direction: column; justify-content: center; padding: 5px 8px 6px; border-radius: 6px; background: var(--ik-panel-2); border: 1px solid var(--ik-border); }
+.ikuai-probe-head-row { display: flex; align-items: center; gap: 5px; min-width: 0; }
+.ikuai-probe-logo { width: 16px; height: 16px; flex: 0 0 16px; border-radius: 4px; object-fit: contain; background: #fff; }
+.ikuai-probe-logo:not([src]) { display: none; }
+.ikuai-probe-name { font-size: 11px; font-weight: 650; color: var(--ik-text); white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+.ikuai-probe-val { display: flex; align-items: center; gap: 4px; font-size: 11px; font-weight: 650; white-space: nowrap; min-width: 0; margin-left: auto; }
+.ikuai-probe-val em { font-style: normal; font-weight: 600; font-size: 10px; }
+.ikuai-probe-val.good, .ikuai-probe-val.good em { color: var(--ik-green); }
+.ikuai-probe-val.warn, .ikuai-probe-val.warn em { color: var(--ik-orange); }
+.ikuai-probe-val.bad, .ikuai-probe-val.bad em { color: var(--ik-red); }
+.ikuai-probe-dot { width: 5px; height: 5px; border-radius: 50%; flex: 0 0 5px; background: currentColor; }
+.ikuai-probe-chart { display: flex; align-items: flex-end; gap: 2px; height: 28px; margin-top: 6px; padding-top: 2px; border-bottom: 1px solid var(--ik-border); }
+.ikuai-probe-bar { flex: 1 1 0; min-width: 1px; border-radius: 2px 2px 0 0; background: var(--ik-green); transition: height .25s ease; }
+.ikuai-probe-bar.warn { background: var(--ik-orange); }
+.ikuai-probe-bar.bad { background: var(--ik-red); }
+.ikuai-probe-bar.empty { height: 3px; background: var(--ik-border); opacity: .45; }
+@media (min-width: 901px) {
+	.ikuai-probe-item { flex-direction: row; align-items: center; gap: 7px; padding: 5px 8px; }
+	.ikuai-probe-head-row { flex: 0 0 124px; }
+	.ikuai-probe-chart { flex: 1 1 auto; height: 28px; margin-top: 0; }
+}
+@media (max-width: 900px) {
+	.ikuai-probe-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+}
+
+/* NAT 类型检测（爱快 4.0 风格） */
+.ikuai-nat {
+	background: var(--ik-panel-2); border: 1px solid var(--ik-border); border-radius: 7px;
+	padding: 6px 9px; margin-bottom: 7px;
+}
+.ikuai-nat-head { display: flex; align-items: center; justify-content: space-between; gap: 8px; margin-bottom: 4px; }
+.ikuai-nat-head b { font-size: 11px; font-weight: 650; }
+.ikuai-nat-btn {
+	display: inline-flex; align-items: center; gap: 3px; border-radius: 5px;
+	padding: 2px 7px; font-size: 9px; line-height: 1.35; cursor: pointer; white-space: nowrap;
+	border: 1px solid var(--ik-border); background: var(--ik-panel); color: var(--ik-text);
+}
+.ikuai-nat-btn:hover { border-color: var(--ik-blue); color: var(--ik-blue); }
+.ikuai-nat-btn.primary { flex: none; margin-left: auto; background: var(--ik-panel); border-color: var(--ik-border); color: var(--ik-text); font-weight: 600; }
+.ikuai-nat-btn.primary:hover:not(:disabled) { border-color: var(--ik-blue); color: var(--ik-blue); }
+.ikuai-nat-btn:disabled { opacity: .65; cursor: default; }
+.ikuai-nat-body { display: flex; align-items: center; gap: 6px; min-width: 0; }
+.ikuai-nat-pill {
+	flex: none; display: inline-flex; align-items: center; padding: 2px 10px; border-radius: 12px;
+	font-size: 11px; font-weight: 700; line-height: 1.3; white-space: nowrap;
+}
+.ikuai-nat-pill.nat1, .ikuai-nat-pill.open { background: rgba(25, 179, 107, .14); color: #16a362; }
+.ikuai-nat-pill.nat2 { background: rgba(43, 125, 233, .14); color: var(--ik-blue); }
+.ikuai-nat-pill.nat3 { background: rgba(245, 158, 11, .15); color: #d97706; }
+.ikuai-nat-pill.nat4 { background: rgba(229, 72, 77, .14); color: #e5484d; }
+.ikuai-nat-pill.unknown, .ikuai-nat-pill.testing { background: rgba(138, 148, 166, .14); color: var(--ik-muted); }
+.ikuai-nat-pill.idle { background: rgba(138, 148, 166, .12); color: var(--ik-muted); }
+.ikuai-nat-meta { color: var(--ik-muted); font-size: 10px; min-width: 0; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+
+html[data-darkmode="true"] .ikuai-nat-pill.nat1,
+html[data-darkmode="true"] .ikuai-nat-pill.open { color: #3bd18f; }
+html[data-darkmode="true"] .ikuai-nat-pill.nat3 { color: #f5a623; }
+html[data-darkmode="true"] .ikuai-nat-pill.nat4 { color: #ff7b80; }
+
+/* WAN 信息 */
+.ikuai-wan-head { display: flex; align-items: center; gap: 6px; margin-bottom: 4px; font-size: 12px; }
+.ikuai-dot { width: 8px; height: 8px; border-radius: 50%; display: inline-block; }
+.ikuai-dot.ok { background: var(--ik-green); box-shadow: 0 0 0 3px rgba(25, 179, 107, .15); }
+.ikuai-dot.bad { background: var(--ik-red); box-shadow: 0 0 0 3px rgba(229, 72, 77, .15); }
+.ikuai-wan-head b { color: var(--ik-green); font-weight: 600; }
+.ikuai-isp {
+	display: inline-flex; align-items: center; justify-content: center;
+	min-width: 42px; padding: 1px 7px; border-radius: 4px; font-size: 10px; font-weight: 600;
+	background: var(--ik-panel-2); color: var(--ik-muted); border: 1px solid var(--ik-border);
+}
+.ikuai-isp.lan { background: rgba(38, 194, 129, .12); color: #26c281; border-color: rgba(38, 194, 129, .28); }
+.ikuai-isp.wan { background: rgba(43, 125, 233, .12); color: var(--ik-blue); border-color: rgba(43, 125, 233, .28); }
+/* 运营商 logo：无边框、无底色，直接展示官方矢量标志 */
+.ikuai-isp.logo {
+	gap: 5px; padding: 0; border: 0; background: none; border-radius: 0;
+	cursor: pointer; font-weight: 600;
+}
+.ikuai-isp.logo:hover { opacity: .82; }
+.ikuai-isp-mark { display: inline-flex; align-items: center; justify-content: center; flex: none; }
+.ikuai-isp-mark svg { display: block; }
+html[data-darkmode="true"] .ikuai-isp-mark svg { filter: brightness(1.45); }
+.ikuai-isp.logo.telecom { color: #0072CE; }
+.ikuai-isp.logo.unicom { color: #E60012; }
+.ikuai-isp.logo.mobile { color: #5A9E18; }
+html[data-darkmode="true"] .ikuai-isp.logo.mobile { color: #9BD42E; }
+.ikuai-isp.logo.edu { color: #005BAC; }
+.ikuai-isp.logo.custom, .ikuai-isp.logo.other { color: var(--ik-blue); }
+
+/* 部署方式：LAN 旁路绿色 / WAN 网关蓝色，呼吸灯晕染 */
+.ikuai-mode-wrap { display: inline-flex; align-items: center; gap: 6px; flex: none; }
+.ikuai-mode-breath {
+	--mode-rgb: 38, 194, 129;
+	display: inline-flex; align-items: center; gap: 5px;
+	color: rgb(var(--mode-rgb)); font-weight: 600; white-space: nowrap;
+	animation: ik-cloud-breath 2.4s ease-in-out infinite;
+}
+.ikuai-mode-breath.is-wan { --mode-rgb: 43, 125, 233; }
+.ikuai-mode-dot {
+	display: inline-block; width: 6px; height: 6px; border-radius: 50%; flex: 0 0 6px;
+	background: rgb(var(--mode-rgb));
+	animation: ik-cloud-dot 2.4s ease-in-out infinite;
+}
+.ikuai-egress-pub {
+	color: var(--ik-blue); font-weight: 650; cursor: pointer;
+	animation: ik-mode-pub 2.4s ease-in-out infinite;
+}
+.ikuai-egress-pub:hover { text-decoration: underline; }
+.ikuai-egress-val {
+	display: inline-flex; align-items: center; justify-content: flex-end;
+	gap: 7px; flex-wrap: nowrap; min-width: 0; text-align: right;
+}
+.ikuai-egress-val .ikuai-egress-pub { white-space: nowrap; }
+.ikuai-egress-region {
+	flex: 0 10 auto; min-width: 0; max-width: 150px;
+	color: var(--ik-muted); font-size: 12px; line-height: 19px;
+	white-space: nowrap; overflow: hidden; text-overflow: ellipsis;
+}
+.ikuai-egress-val .ikuai-isp.logo { flex: 0 1 auto; min-width: 0; max-width: 100%; font-size: 11px; }
+.ikuai-egress-val .ikuai-isp.logo > span:last-child { overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+.ikuai-ip-type {
+	flex: 0 0 auto; white-space: nowrap; font-size: 12px; line-height: 19px;
+	padding: 0 5px; border-radius: 4px; border: 1px solid currentColor;
+	cursor: pointer; opacity: .92;
+}
+.ikuai-ip-type.is-home { color: #2BB673; }
+.ikuai-ip-type.is-idc { color: #4E9BF7; }
+.ikuai-ip-type.is-mobile { color: #26B5C8; }
+.ikuai-ip-type.is-proxy { color: #F0A13A; }
+.ikuai-wan-priv-tag { color: var(--ik-muted); font-size: 10px; }
+@keyframes ik-mode-pub {
+	0%, 100% { text-shadow: 0 0 0 rgba(43, 125, 233, 0); }
+	50% { text-shadow: 0 0 8px rgba(43, 125, 233, .45); }
+}
+
+/* 在线终端 / WLAN */
+.ikuai-client-stats {
+	display: grid; grid-template-columns: repeat(5, 1fr); gap: 8px;
+	margin-bottom: 8px; text-align: center;
+}
+.ikuai-client-stats b { display: block; font-size: 17px; font-weight: 650; }
+.ikuai-client-stats span { font-size: 10px; color: var(--ik-muted); }
+.ikuai-wlan { display: grid; grid-template-columns: 144px minmax(0, 1fr); gap: 14px; align-items: center; }
+.ikuai-wlan-grid { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 6px; }
+.ikuai-wlan-tile {
+	display: flex; align-items: center; justify-content: space-between; gap: 6px;
+	padding: 6px 9px; background: var(--ik-panel-2); border-radius: 5px; font-size: 10px;
+}
+.ikuai-wlan-tile span { color: var(--ik-muted); }
+.ikuai-wlan-tile b { font-weight: 600; }
+
+/* 无线终端状态 (MaoFan/F 风格：按有线 / 2.4G / 5G 与信号展示) */
+.ikuai-wireless { display: flex; flex-direction: column; gap: 10px; }
+.ikuai-wireless-stats { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 8px; }
+.ikuai-wireless-tile {
+	display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 2px;
+	padding: 9px 4px; border-radius: 6px; background: var(--ik-panel-2); text-align: center;
+}
+.ikuai-wireless-tile b { font-size: 17px; font-weight: 650; line-height: 1.2; }
+.ikuai-wireless-tile span { font-size: 10px; color: var(--ik-muted); }
+.ikuai-wireless-tile.wired b { color: var(--ik-blue); }
+.ikuai-wireless-tile.band b { color: var(--ik-green); }
+.ikuai-signal-list { display: flex; flex-direction: column; gap: 5px; padding-top: 8px; border-top: 1px solid var(--ik-border); }
+.ikuai-signal-row {
+	display: grid; grid-template-columns: minmax(0, 1.1fr) minmax(92px, 1fr) minmax(40px, .7fr) 90px;
+	align-items: center; gap: 8px; font-size: 10px;
+}
+.ikuai-signal-name { overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+.ikuai-signal-band { display: flex; align-items: center; justify-content: center; gap: 4px; min-width: 0; color: var(--ik-muted); }
+.ikuai-signal-ssid {
+	font-style: normal; color: var(--ik-text); font-weight: 600;
+	overflow: hidden; text-overflow: ellipsis; white-space: nowrap;
+}
+.ikuai-signal-band-tag {
+	font-style: normal; flex: 0 0 auto; padding: 0 4px; border-radius: 3px;
+	background: var(--ik-panel-2); color: var(--ik-muted); font-size: 9px;
+}
+.ikuai-signal-bar { height: 6px; border-radius: 3px; background: var(--ik-panel-2); overflow: hidden; }
+.ikuai-signal-bar i { display: block; height: 100%; background: var(--ik-green); border-radius: 3px; }
+.ikuai-signal-row b { text-align: right; font-weight: 500; white-space: nowrap; font-variant-numeric: tabular-nums; }
+.ikuai-signal-row b.ok { color: var(--ik-green); }
+.ikuai-signal-row b.warn { color: var(--ik-orange); }
+.ikuai-signal-row b.bad { color: var(--ik-red); }
+.ikuai-signal-row b.muted { color: var(--ik-muted); }
+.ikuai-signal-empty { color: var(--ik-muted); font-size: 10px; text-align: center; padding: 4px 0; }
+
+/* 系统概览历史波形 */
+.ikuai-sys-hist-note { color: var(--ik-muted); font-size: 11px; }
+.ikuai-sys-hist-grid { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 10px; }
+.ikuai-sys-metric {
+	min-width: 0; padding: 8px 10px 6px; border-radius: 6px;
+	background: var(--ik-panel-2); border: 1px solid var(--ik-border);
+}
+.ikuai-sys-metric-head {
+	display: flex; align-items: center; justify-content: space-between; gap: 6px;
+	font-size: 11px; color: var(--ik-muted); margin-bottom: 2px;
+}
+.ikuai-sys-metric-head span {
+	display: inline-flex; align-items: center; gap: 5px;
+	min-width: 0; overflow: hidden; text-overflow: ellipsis; white-space: nowrap;
+}
+.ikuai-sys-metric-head i { display: inline-block; width: 6px; height: 6px; border-radius: 50%; flex: 0 0 6px; }
+.ikuai-sys-metric-head b { color: var(--ik-text); font-weight: 650; font-variant-numeric: tabular-nums; white-space: nowrap; }
+.ikuai-sys-metric .ikuai-chart { height: 104px; }
+.ikuai-sys-metric-sub, .ikuai-sys-metric-note { color: var(--ik-muted); font-size: 10px; text-align: right; }
+
+/* 累计流量 */
+.ikuai-acc-head-extra { display: inline-flex; align-items: center; gap: 14px; }
+.ikuai-acc-foot {
+	display: flex; justify-content: space-between; gap: 10px; flex-wrap: wrap;
+	padding-top: 8px; margin-top: 4px; border-top: 1px solid var(--ik-border);
+	color: var(--ik-muted); font-size: 10px;
+}
+.ikuai-acc-foot b { color: var(--ik-text); font-weight: 600; margin-left: 3px; }
+
+/* 排行表 */
+.ikuai-table { width: 100%; border-collapse: collapse; font-size: 11px; table-layout: fixed; }
+.ikuai-table th {
+	text-align: left; color: var(--ik-muted); font-weight: 500; font-size: 10px;
+	padding: 6px 7px; border-bottom: 1px solid var(--ik-border); white-space: nowrap;
+}
+.ikuai-table td {
+	padding: 7px; border-bottom: 1px solid var(--ik-border);
+	white-space: nowrap; overflow: hidden; text-overflow: ellipsis;
+}
+.ikuai-table tr:last-child td { border-bottom: none; }
+.ikuai-table tbody tr:hover { background: var(--ik-panel-2); }
+.ikuai-empty { text-align: center; color: var(--ik-muted); padding: 20px 0 !important; }
+
+.ikuai-foot {
+	display: flex; justify-content: space-between; gap: 10px; flex-wrap: wrap;
+	width: 100%; margin: 0 auto;
+	color: var(--ik-muted); font-size: 10px; padding: 4px 2px 0;
+}
+
+/* FanchmWrt 应用分析区块：复用 appfilter 组件，按设计稿排列并等高并排 */
+.mf-dashboard.maf-appfilter.ikuai-home { padding: 0 16px 24px; }
+.ikuai-app-blocks {
+	width: 100%; margin: 0 auto 12px;
+	display: flex; flex-direction: column; gap: 10px;
+}
+.fcm-card-extra { display: inline-flex; align-items: center; gap: 10px; }
+.ikuai-app-blocks .ikuai-more { color: var(--ik-blue); font-size: 10px; }
+.ikuai-app-blocks .fcm-card-title > span:first-child { white-space: nowrap; }
+.ikuai-app-blocks .fcm-card { padding: 10px 12px; }
+.ikuai-app-blocks .fcm-card-title { margin-bottom: 8px; }
+.ikuai-app-blocks .fcm-freq-row {
+	min-height: 18px; padding: 0 8px; gap: 6px; font-size: 10px;
+	grid-template-columns: 18px minmax(0, 1fr) auto minmax(0, 82px) 42px;
+}
+.ikuai-app-blocks .fcm-freq-rank { grid-column: 1; }
+.ikuai-app-blocks .fcm-freq-domain { grid-column: 2; }
+.ikuai-app-blocks .fcm-freq-app { grid-column: 3; justify-self: end; padding: 0 5px; line-height: 16px; }
+.ikuai-app-blocks .fcm-freq-client { grid-column: 4; justify-self: end; max-width: 90px; }
+.ikuai-app-blocks .fcm-freq-count { grid-column: 5; justify-self: end; }
+.ikuai-app-blocks .fcm-appfreq-row { grid-template-columns: 18px 160px minmax(0, 1fr) 38px; gap: 6px; padding: 0 8px; }
+.ikuai-app-blocks .fcm-two { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 10px; margin-bottom: 0; }
+.ikuai-app-blocks .fcm-donut { width: 168px; height: 168px; flex: 0 0 168px; }
+.ikuai-app-blocks .fcm-donut-wrap { gap: 22px; justify-content: flex-start; }
+.ikuai-app-blocks .fcm-donut-labels { flex: 0 0 132px; width: 132px; min-width: 0; max-width: 132px; gap: 3px; }
+.ikuai-app-blocks .fcm-donut-label {
+	display: grid; grid-template-columns: 8px minmax(0, 1fr) auto;
+	align-items: center; gap: 6px; padding: 2px 6px; border-radius: 4px;
+}
+.ikuai-app-blocks .fcm-donut-label span { min-width: 0; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+.ikuai-app-blocks .fcm-donut-label:nth-child(even) { background: var(--ik-panel-2); }
+.ikuai-app-blocks .fcm-donut-label b { margin-left: 0; text-align: right; font-variant-numeric: tabular-nums; }
+.ikuai-app-blocks .fcm-top-row { margin: 5px 0; }
+.ikuai-app-pair {
+	display: grid; grid-template-columns: repeat(2, minmax(0, 1fr));
+	gap: 10px; align-items: stretch;
+}
+.ikuai-app-pair > .fcm-card { display: flex; flex-direction: column; }
+.ikuai-app-pair .fcm-appfreq-list { flex: 1; justify-content: flex-start; }
+.ikuai-app-pair .fcm-freq-list { flex: 1; }
+
+@media (max-width: 1760px) {
+	.ikuai-grid.ik-top {
+		grid-template-columns: repeat(2, minmax(0, 1fr));
+		grid-template-areas: "ov if" "pr wan";
+	}
+}
+@media (max-width: 1200px) {
+	.ikuai-grid.ik-3 { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+	.ikuai-top-stats { gap: 10px; }
+	.ikuai-sys-hist-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+}
+@media (max-width: 1024px) {
+	.ikuai-home { margin: 0; padding: 0; }
+	.mf-dashboard.maf-appfilter.ikuai-home { padding: 0; }
+	.ikuai-topbar { flex-wrap: wrap; border-radius: 0; border-left: 0; border-right: 0; padding: 10px 12px; margin-bottom: 2px; }
+	.ikuai-card { border-radius: 0; border-left: 0; border-right: 0; padding: 10px 12px 12px; }
+	.ikuai-home > .ikuai-card { margin-bottom: 2px; }
+	.ikuai-grid { gap: 2px; margin-bottom: 2px; }
+	.ikuai-app-blocks { gap: 2px; margin-bottom: 2px; }
+	.ikuai-app-blocks .fcm-card { border-radius: 0; border-left: 0; border-right: 0; }
+	.ikuai-app-blocks .fcm-two, .ikuai-app-pair { gap: 2px; }
+	.ikuai-topbar { flex-wrap: nowrap; padding: 6px 12px; min-height: 0; gap: 8px; }
+	.ikuai-top-stats { order: 0; margin-left: auto; gap: 4px 10px; font-size: 10px; }
+	.ikuai-card { padding: 8px 12px 10px; }
+	.ikuai-card-head { margin-bottom: 6px; min-height: 18px; }
+	.ikuai-overview { gap: 6px; }
+	.ikuai-device { margin-bottom: 4px; }
+	.ikuai-overview-info .ikuai-kv { padding: 2px 0; }
+	.ikuai-overview-events { padding-top: 6px; }
+}
+@media (max-width: 900px) {
+	.ikuai-grid.ik-3, .ikuai-grid.ik-2 { grid-template-columns: 1fr; }
+	.ikuai-grid.ik-top {
+		grid-template-columns: minmax(0, 1fr);
+		grid-template-areas: "ov" "if" "pr" "wan";
+	}
+	.ikuai-port-legend { display: none; }
+	.ikuai-overview, .ikuai-wlan { grid-template-columns: 1fr; }
+	.ikuai-app-blocks .fcm-two, .ikuai-app-pair { grid-template-columns: 1fr; }
+	.ikuai-app-blocks .fcm-freq-row { grid-template-columns: 18px minmax(0, 1fr) 38px; }
+	.ikuai-app-blocks .fcm-appfreq-row { grid-template-columns: 18px 120px minmax(0, 1fr) 38px; }
+	.ikuai-app-blocks .fcm-freq-count { grid-column: 3; }
+	.ikuai-app-blocks .fcm-freq-app, .ikuai-app-blocks .fcm-freq-client { display: none; }
+	.ikuai-app-blocks .fcm-table th:nth-child(4), .ikuai-app-blocks .fcm-table td:nth-child(4),
+	.ikuai-app-blocks .fcm-table th:nth-child(5), .ikuai-app-blocks .fcm-table td:nth-child(5) { display: none; }
+}
+@media (max-width: 680px) {
+	.ikuai-topbar { flex-wrap: wrap; }
+	.ikuai-top-title { flex: 1 1 auto; }
+	.ikuai-top-actions { order: 1; margin-left: auto; }
+	.ikuai-top-stats { order: 2; flex: 1 0 100%; min-width: 0; margin-left: 0; justify-content: flex-start; }
+	.ikuai-axis-row .ikuai-axis { font-size: 9px; }
+	.ikuai-sys-hist-grid { grid-template-columns: 1fr; gap: 6px; }
+	.ikuai-sys-hist-note { display: none; }
+	.ikuai-egress-val { gap: 4px; }
+	.ikuai-egress-region { font-size: 11px; line-height: 18px; max-width: 96px; }
+	.ikuai-ip-type { font-size: 11px; line-height: 18px; padding: 0 4px; }
+	a.ikuai-kv.ikuai-ssh-row .ikuai-ssh-status { font-size: 13px; }
+}
+@media (max-width: 420px) {
+	.ikuai-axis-row .ikuai-axis { font-size: 8px; }
+	.ikuai-signal-row { grid-template-columns: minmax(0, 1fr) 84px minmax(32px, .5fr) 78px; gap: 5px; }
+	.ikuai-signal-band-tag { font-size: 8px; }
+}
+@media (max-width: 340px) {
+	.ikuai-axis-row .ikuai-axis { font-size: 7px; }
+}
+@media (max-width: 600px) {
+	.ikuai-overview-events { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 4px 10px; }
+	.ikuai-topbar { padding: 8px 12px; min-height: 0; gap: 6px; }
+	.ikuai-top-title b { font-size: 13px; }
+	.ikuai-top-stats { gap: 4px 10px; font-size: 10px; }
+	.ikuai-top-actions .ikuai-btn { padding: 3px 8px; font-size: 10px; }
+	.ikuai-app-blocks .fcm-donut-wrap { flex-direction: row; align-items: center; justify-content: center; gap: 14px; }
+	.ikuai-app-blocks .fcm-donut { width: 136px; height: 136px; flex: 0 0 136px; }
+	.ikuai-app-blocks .fcm-donut-labels { flex: 0 0 132px; width: 132px; }
+}
+/* iPhone 横屏：viewport-fit=cover 后铺满安全区，消除两侧黑边，内容避开刘海 */
+@media (max-width: 1024px) and (orientation: landscape) {
+	html { -webkit-text-size-adjust: 100%; text-size-adjust: 100%; }
+	.ikuai-home, .mf-dashboard.maf-appfilter.ikuai-home { padding-left: 0; padding-right: 0; }
+	.ikuai-topbar, .ikuai-card, .ikuai-app-blocks .fcm-card {
+		padding-left: calc(12px + env(safe-area-inset-left, 0px));
+		padding-right: calc(12px + env(safe-area-inset-right, 0px));
+	}
+}

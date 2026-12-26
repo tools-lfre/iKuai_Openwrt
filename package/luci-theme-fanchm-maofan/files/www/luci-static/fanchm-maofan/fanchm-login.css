@@ -1,0 +1,152 @@
+/*
+ * Minimal neutral sign-in skin — no router/CPE branding, no decorative wallpaper.
+ * Loaded after login.css; preserves dark mode and password toggle.
+ */
+
+:root {
+	--fwx-login-bg: #f7f8fa;
+	--fwx-login-surface: #ffffff;
+	--fwx-login-text: #1c222c;
+	--fwx-login-label: #5a6472;
+	--fwx-login-border: #dde1e7;
+	--fwx-login-input: #ffffff;
+	--fwx-login-focus: rgba(88, 108, 140, .12);
+	--fwx-login-accent: #4b5b73;
+	--fwx-login-shadow: 0 8px 28px -12px rgba(24, 34, 48, .12);
+	--fwx-login-button: #242b36;
+	--fwx-login-button-hover: #121821;
+}
+
+html[data-darkmode="true"] {
+	--fwx-login-bg: #11141a;
+	--fwx-login-surface: #1a1f28;
+	--fwx-login-text: #eef1f5;
+	--fwx-login-label: #a0aab8;
+	--fwx-login-border: #2f3642;
+	--fwx-login-input: #202631;
+	--fwx-login-focus: rgba(160, 180, 210, .12);
+	--fwx-login-accent: #9aa9be;
+	--fwx-login-shadow: 0 12px 36px -14px rgba(0, 0, 0, .55);
+	--fwx-login-button: #e9edf3;
+	--fwx-login-button-hover: #ffffff;
+}
+
+.mf-login-body {
+	background: var(--fwx-login-bg);
+}
+
+.mf-login-bg,
+.mf-login-gradient,
+.mf-login-orb,
+.mf-login-bar,
+.mf-mode-switch {
+	display: none !important;
+}
+
+.mf-login-stage {
+	display: flex;
+	align-items: center;
+	justify-content: center;
+	min-height: 100vh;
+	padding: 24px 16px;
+	box-sizing: border-box;
+}
+
+.mf-login-card {
+	width: 100%;
+	max-width: 360px;
+	margin: auto;
+	padding: 32px 28px 28px;
+	border: 1px solid var(--fwx-login-border);
+	border-radius: 12px;
+	background: var(--fwx-login-surface);
+	box-shadow: var(--fwx-login-shadow);
+	color: var(--fwx-login-text);
+}
+
+.mf-login-head {
+	margin-bottom: 24px;
+}
+
+.mf-login-brand-name {
+	color: var(--fwx-login-text);
+	font-size: 20px;
+	font-weight: 600;
+	letter-spacing: -.2px;
+}
+
+.mf-field-label {
+	color: var(--fwx-login-label);
+	font-size: 13px;
+	font-weight: 500;
+}
+
+.mf-input-box {
+	border-radius: 8px;
+}
+
+.mf-input {
+	height: 42px;
+	border: 1px solid var(--fwx-login-border);
+	border-radius: 8px;
+	background: var(--fwx-login-input);
+	color: var(--fwx-login-text);
+}
+
+.mf-input:focus {
+	border-color: var(--fwx-login-accent) !important;
+	box-shadow: 0 0 0 3px var(--fwx-login-focus);
+}
+
+.mf-login-submit {
+	min-height: 42px;
+	margin-top: 6px;
+	border: 0;
+	border-radius: 8px;
+	background: var(--fwx-login-button);
+	color: var(--fwx-login-surface);
+	font-weight: 600;
+	transition: background .15s ease;
+}
+
+html[data-darkmode="true"] .mf-login-submit {
+	color: #11141a;
+}
+
+.mf-login-submit:hover {
+	background: var(--fwx-login-button-hover);
+}
+
+#maofan_captcha {
+	padding-right: 104px;
+}
+
+.mf-captcha-q {
+	position: absolute;
+	right: 6px;
+	top: 50%;
+	transform: translateY(-50%);
+	min-width: 86px;
+	height: 30px;
+	padding: 0 10px;
+	border: 1px solid var(--fwx-login-border);
+	border-radius: 7px;
+	background: var(--fwx-login-input);
+	color: var(--fwx-login-text);
+	font: inherit;
+	font-size: 13px;
+	font-weight: 600;
+	cursor: pointer;
+	white-space: nowrap;
+}
+
+.mf-captcha-q:hover {
+	border-color: var(--fwx-login-accent);
+}
+
+@media (max-width: 520px) {
+	.mf-login-card {
+		padding: 26px 20px 22px;
+		border-radius: 10px;
+	}
+}
